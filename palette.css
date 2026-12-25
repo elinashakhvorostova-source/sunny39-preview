@@ -1,0 +1,66 @@
+/* The header, booking fields, dialogs and Bnovo keep their light surfaces. */
+:root[data-theme="brown"] {
+  --paper: #30231e;
+  --surface: #41302a;
+  --heading: #fff9f0;
+  --copy: #e7d8cb;
+  --quiet: #d3bfae;
+  --stroke: #604d43;
+  --tile: #553b2a;
+}
+:root[data-theme="graphite"] {
+  --paper: #25262a;
+  --surface: #33353b;
+  --heading: #fffdf8;
+  --copy: #e0dfe0;
+  --quiet: #c6c6ca;
+  --stroke: #505158;
+  --tile: #4a4134;
+}
+:root:is([data-theme="brown"],[data-theme="graphite"]) {
+  --honey: #ffcb62;
+  color: var(--heading);
+}
+:root:is([data-theme="brown"],[data-theme="graphite"]) .skip {color:var(--ink)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) .crumbs [aria-current] {color:var(--heading)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.intro-text,.lead-copy p,.story p,
+  .split-block>div:first-child p,.lines p,.queries p,.feature:not(.highlight) p,.room-info .meta,.distance,.facts) {color:var(--copy)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.crumbs,.lead-copy p.small-note,.contact-copy small) {color:var(--quiet)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.facts i,.crumbs i,
+  .crumbs a:hover,.contact-copy address a:hover,.contact-copy address a>i:last-child,.room-info a:not(.btn):hover,
+  h2>a:hover,main .text-btn) {color:var(--honey)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.feature:not(.highlight),.room-card,
+  .follow,.transport) {
+  background:var(--surface);
+  color:var(--heading);
+  box-shadow:inset 0 0 0 1px var(--stroke);
+}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.lines article,.queries details,.contact-copy address a) {border-color:var(--stroke)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.lines .bubble,.feature:not(.highlight) .bubble,.transport .bubble,
+  .contact-copy .bubble,.intro-text i,.contact-copy .text-btn i,.more i) {
+  background:var(--tile);color:var(--honey)
+}
+:root:is([data-theme="brown"],[data-theme="graphite"]) .queries details:not([open]) summary::after {color:var(--honey);background:var(--surface)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) .photo-tile:not([data-photos="map"]) {background:var(--surface)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :focus-visible {outline-color:var(--sun);box-shadow:0 0 0 3px #502611}
+:root:is([data-theme="brown"],[data-theme="graphite"]) :is(.header,.booking,dialog,.panel) :focus-visible {outline-color:#ab4a0a;box-shadow:none}
+
+/* The colour change stops at the edge of the external reservation module. */
+:root:is([data-theme="brown"],[data-theme="graphite"]) .panel {color:var(--ink)}
+:root:is([data-theme="brown"],[data-theme="graphite"]) .support .contacts a {color:var(--honey)}
+
+/* Optional colour preview, only when requested in the URL. */
+:root[data-theme="sage"] {
+  --cocoa: #244134;
+  --cocoa-hover: #38644d;
+  --sun: #cedfbc;
+  --on-sun: #203d31;
+  --pale: #edf1e8;
+  --link: #305741;
+  --gold: #386846;
+  --sun-panel: #cedfbc;
+  --sun-gradient:none;
+  --cream-gradient:none;
+  --paper: #f5f6ef;
+}
+:root[data-theme="sage"] .transport { background:#e3ebdf; }

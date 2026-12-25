@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="216" viewBox="-108 -108 216 216" aria-hidden="true">
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .wheel {transform-origin:0 0;animation:turn 3.6s linear infinite}
+  .wheel path {transform-box:fill-box;transform-origin:50% 100%;animation:pulse 1.36s ease-in-out infinite}
+  .wheel .short {animation-name:spark}
+}
+@keyframes turn {to{transform:rotate(360deg)}}
+@keyframes pulse {0%,100%{transform:scale(1,1)}50%{transform:scale(.9,.68)}}
+@keyframes spark {0%,100%{transform:scale(.91,.72)}50%{transform:scale(1.05,1.2)}}
+</style>
+<g class="wheel">
+<g transform="rotate(0)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-0ms"/></g>
+<g transform="rotate(22.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-85ms"/></g>
+<g transform="rotate(45)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-170ms"/></g>
+<g transform="rotate(67.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-255ms"/></g>
+<g transform="rotate(90)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-340ms"/></g>
+<g transform="rotate(112.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-425ms"/></g>
+<g transform="rotate(135)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-510ms"/></g>
+<g transform="rotate(157.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-595ms"/></g>
+<g transform="rotate(180)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-680ms"/></g>
+<g transform="rotate(202.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-765ms"/></g>
+<g transform="rotate(225)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-850ms"/></g>
+<g transform="rotate(247.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-935ms"/></g>
+<g transform="rotate(270)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-1020ms"/></g>
+<g transform="rotate(292.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-1105ms"/></g>
+<g transform="rotate(315)"><path class="long" fill="#F9B227" d="M-12.6 -100H12.6L7.6 -46Q0 -47.3 -7.6 -46Z" style="animation-delay:-1190ms"/></g>
+<g transform="rotate(337.5)"><path class="short" fill="#EC5B23" d="M-8 -65H8L5.1 -46.5Q0 -47.2 -5.1 -46.5Z" style="animation-delay:-1275ms"/></g>
+</g></svg>

@@ -1,0 +1,58 @@
+/* Reading width and local navigation for the hotel documents. */
+.document-page {margin-inline:var(--inset);overflow-wrap:anywhere;padding-block:clamp(15px,2vw,32px)}
+.document-page h1{max-width:23ch;font-size:clamp(2rem,4vw,4.5rem);line-height:1.13;text-wrap:balance;hyphens:auto}
+.document-grid{margin-top:clamp(32px,3vw,58px);display:grid;grid-template-columns:minmax(0,66ch) minmax(16rem,22rem);align-items:start;gap:7vw;justify-content:space-between}
+.document-page h2{font-size:clamp(1.5rem,2.1vw,2.25rem);line-height:1.25}
+.document-page section + section{margin-top:2em}
+.document-page p{margin-block:.65em 0;line-height:1.65;color:var(--copy,var(--body-copy));overflow-wrap:anywhere}
+.document-page a.doc-link{color:var(--honey,#865000);font-weight:700}
+.document-page a:hover{color:var(--gold)}
+.document-page .document-contact{background:var(--cream-gradient);border-radius:calc(var(--radius) * .8);padding:clamp(20px,2.3vw,36px);color:var(--ink)}
+.document-contact p,.document-contact a{color:var(--ink);font-size:1rem}
+.document-contact a{display:block;margin-top:12px;overflow-wrap:anywhere}
+.document-page .doc-link{display:inline-block;margin-top:.85em;font-size:1rem}
+.document-page .btn{margin-top:1.2rem}
+.footer-docs [aria-current]{font-weight:800}
+@media(max-width:850px){
+  .document-grid{grid-template-columns:minmax(0,1fr);gap:42px}
+  .document-page{margin-inline:10px}
+}
+@media(max-width:390px){
+  .document-page h1{font-size:1.8rem}
+}
+.cookie-notice{
+  position:fixed;z-index:11;bottom:max(14px,env(safe-area-inset-bottom));inset-inline:0;margin-inline:auto;
+  width:min(calc(100% - 32px),72rem);max-height:85vh;max-height:85dvh;overflow:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:16px 20px 16px 24px;border:1px solid var(--line);border-radius:20px;
+  background:#fff;color:var(--ink);box-shadow:0 6px 40px rgb(49 29 8 / .16);
+}
+.cookie-copy{font-size:1rem;line-height:1.48}
+.cookie-copy a{font-weight:700;color:#935500}
+.cookie-copy a:hover{color:#734103}
+.cookie-actions{display:flex;align-items:center;gap:10px}
+.cookie-minimal{border:1px solid var(--sun);color:var(--cocoa);background:#fff}
+.cookie-minimal:hover{background:var(--pale)}
+body:has(.cookie-notice:not([hidden])){padding-bottom:var(--cookie-space,115px);--notice-space:var(--cookie-space,108px)}
+@media(max-width:890px){
+  .cookie-notice{display:grid;gap:14px;max-width:36rem;padding:16px}
+  .cookie-actions{justify-content:flex-end}
+  body:has(.cookie-notice:not([hidden])){padding-bottom:var(--cookie-space,200px)}
+}
+@media(max-width:490px) {
+  .cookie-notice{bottom:max(9px,env(safe-area-inset-bottom));width:calc(100% - 18px);padding:14px;border-radius:16px}
+  .cookie-copy{font-size:.9375rem}
+  .cookie-actions{gap:7px;display:grid;grid-template-columns:1.35fr 1fr;justify-content:stretch}
+  .cookie-actions .btn{width:100%;padding-inline:4px;min-height:42px;font-size:clamp(.65rem,2.85vw,.76rem);white-space:normal}
+}
+@media(max-width:345px){
+  .cookie-actions{grid-template-columns:1.4fr 1fr}
+  .cookie-copy{font-size:.875rem}
+  .cookie-notice{padding:12px;gap:10px}
+  body:has(.cookie-notice:not([hidden])){padding-bottom:var(--cookie-space,255px)}
+}
+:root:has(.cookie-notice:not([hidden])){scroll-padding-bottom:var(--cookie-space,130px)}
+@media(prefers-reduced-motion:no-preference){
+  .cookie-notice:not([hidden]){animation:notice-in .22s ease-out}
+}
+@keyframes notice-in{from{opacity:0;transform:translateY(10px)}}

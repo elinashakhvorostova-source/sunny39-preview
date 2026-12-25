@@ -1,0 +1,334 @@
+/* Shared links and navigation */
+.more{gap:.65em}
+.more i{width:2em;height:2em;border-radius:var(--icon-radius);background:var(--sun-panel)}
+.room-info a:not(.btn):is(:hover,:focus-visible),h2>a:is(:hover,:focus-visible),.crumbs a:is(:hover,:focus-visible){color:var(--gold)}
+.home .intro-text .text-btn{margin-top:1.45em}
+.home .contact-copy .more{margin-top:0}
+
+/* Both panoramas start under the navigation, behind the centred logo tab. */
+:is(.home,.page-missing) main{margin-top:calc(var(--rail) - var(--bar))}
+
+/* A short route back home from unknown and expired links. */
+.page-missing .wrap{
+  min-height:calc(100svh - var(--notice-space,0px));
+  display:flex;flex-direction:column;
+}
+.missing{
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--lip) var(--lip) var(--radius) var(--radius);
+  flex:1 0 auto;display:flex;align-items:center;min-height:clamp(490px,46vw,810px);
+  margin-bottom:var(--gap);padding:clamp(62px,6.8vw,130px) var(--inset);
+  color:#321f18;background:#fff7e2;
+}
+.missing-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% center;z-index:-2}
+.missing::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(255,251,242,.98) 0%,rgba(255,251,242,.86) 28%,rgba(255,251,242,.54) 43%,transparent 62%);
+}
+.missing-copy{width:53%}
+.missing-code{display:flex;align-items:center;gap:.07em;color:#412319;font-size:clamp(86px,9vw,162px)}
+.missing-code svg{height:1em;width:auto}
+.missing-code svg:nth-child(2){height:1.04em;width:1.04em}
+.missing h1{font-size:clamp(2rem,3.8vw,4.6rem);line-height:1.05;margin-top:.58em}
+.missing p{max-width:31em;text-wrap:balance;margin:1em 0 1.65em;color:#412319}
+@media(max-width:820px){
+  .missing{padding:60px 6% 42px;min-height:420px}
+  .missing-copy{width:58%}
+  .missing::before{background:linear-gradient(90deg,#fffbf2f7,#fffbf2bf 41%,transparent 78%)}
+}
+@media(max-width:640px){
+  .missing{flex-direction:column-reverse;text-align:center;padding:56px 16px 0}
+  .missing-copy{width:100%;margin-block:auto}
+  .missing h1{font-size:clamp(1.7rem,6.7vw,2.4rem)}
+  .missing p{margin:14px auto 22px;max-width:26ch}
+  .missing .btn{margin-inline:auto}
+  .missing-code{justify-content:center;font-size:clamp(70px,19vw,108px)}
+  .missing-photo{position:relative;display:block;width:calc(100% + 32px);max-width:none;height:clamp(182px,56vw,312px);margin:-20px -16px 0;object-position:68% bottom;mask-image:linear-gradient(transparent,#000 33%)}
+  .missing::before{display:none}
+}
+
+/* Editorial layouts for content pages */
+.inner{--rhythm:clamp(62px,6.6vw,120px)}
+
+.crumbs{display:flex;align-items:center;gap:.8em;margin:clamp(20px,2.1vw,40px) var(--inset) clamp(26px,2.5vw,48px);font-size:var(--sm);color:var(--muted);flex-wrap:wrap}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.crumbs i{font-size:.76em;color:var(--gold)}
+.inner main{margin-bottom:var(--rhythm)}
+.inner h1{font-size:clamp(3.1rem,5.25vw,6.35rem);line-height:1.035;overflow-wrap:break-word}
+:where(.inner) main h2{font-size:clamp(2.35rem,3.8vw,4.35rem);}
+.lead{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,4vw,86px);align-items:stretch;padding-left:var(--inset)}
+.lead-copy{align-self:center;padding-block:clamp(20px,2vw,40px)}
+.lead-copy p,.story p,.split-block>div:first-child p{max-width:35em;color:var(--body-copy);margin-top:1.3em;line-height:1.6;text-wrap:pretty}
+.lead-copy .actions,.story .actions,.story .more,.split-block>div:first-child>:is(.btn,.more,.actions){margin-top:clamp(25px,2.15vw,45px)}
+.lead-copy .actions,.story .actions{gap:clamp(14px,1.6vw,30px)}
+.story .actions .more{margin:0;gap:.6em}
+.lead-copy p.small-note{margin-top:1.75em;color:var(--muted);font-size:var(--sm)}
+.lead-copy .small-note+.actions{margin-top:.7em}
+.photo-tile{background:var(--pale);display:block;position:relative;overflow:hidden;border-radius:var(--radius);isolation:isolate;width:100%;height:100%;min-width:0;min-height:0}
+.photo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo-tile:hover img{transform:scale(1.035)}
+:is(.scene,.photo-tile)[data-photos="banya"][data-start="4"] img{object-position:15% center}
+.lead>.photo-tile{min-height:clamp(320px,32vw,610px)}
+.lead+.booking{margin-top:clamp(25px,2.3vw,44px)}
+.bath-lead{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:3vw}
+.room-lead h1{font-size:clamp(2rem,4.52vw,5.4rem)}
+.page-studio h1{font-size:clamp(3.4rem,5.8vw,6.75rem)}
+.spread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:1fr clamp(66px,6.6vw,124px);gap:clamp(7px,.72vw,14px);min-height:clamp(380px,34vw,650px)}
+.spread .photo-tile:first-child{grid-column:span 4;border-radius:calc(var(--radius)*.85)}
+.spread .photo-tile:not(:first-child){border-radius:calc(var(--radius)*.46)}
+.spread .photo-tile:not(:first-child) .photo-expand{width:20px;bottom:7px;right:7px}
+@media (hover:hover) {
+  .spread .photo-tile:not(:first-child) .photo-expand{opacity:0;transition:opacity .2s}
+  .spread .photo-tile:is(:hover,:focus-visible) .photo-expand{opacity:1}
+}
+.facts,.facts>span{display:flex;align-items:center}
+.facts{container:room-facts / inline-size;flex-wrap:wrap;justify-content:space-between;gap:.55em;color:var(--body-copy);font-size:var(--sm);font-weight:600;margin-top:1.5em}
+.facts>span{gap:.28em}
+.facts i{color:var(--gold)}
+/* Keep the times with the room details. Both descriptions already include the kitchen. */
+@container room-facts (width < 37em){
+  .facts>span:has([data-i="pot"]){display:none}
+}
+/* On narrower columns keep the four values together before wrapping into pairs. */
+@container room-facts (23em <= width < 29.6em){
+  .facts:lang(ru) [data-i="clock"]{display:none}
+}
+@container room-facts (23em <= width < 26.5em){
+  .facts:lang(ru) i{display:none}
+}
+@container room-facts (width < 23em){
+  .facts>span{flex-basis:calc(50% - .3em)}
+}
+@container room-facts (width < 45em){
+  .facts:lang(en)>span:has([data-i="pot"]){display:none}
+}
+@container room-facts (width < 36em){
+  .facts:lang(en)>span{flex-basis:calc(50% - .3em)}
+}
+.split-block,.story{margin:var(--rhythm) var(--inset);display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);gap:7vw;align-items:start}
+.split-block{--row-pad:clamp(20px,2vw,36px)}
+.lines article{align-items:flex-start;padding:var(--row-pad) 0;border-bottom:1px solid var(--line);display:flex;gap:clamp(14px,1.5vw,28px)}
+.lines article:first-child{padding-top:0}
+:is(.page-banya,.page-studio,.page-family) .lines article{align-items:center}
+.lines p{color:var(--body-copy);font-size:clamp(.97rem,1.1vw,1.2rem);line-height:1.63;max-width:51em;margin-top:.65em}
+.lines .more{margin-top:1em}
+.lines .bubble{width:clamp(42px,3.7vw,68px);height:auto;aspect-ratio:1;font-size:clamp(1rem,1.35vw,1.4rem)}
+.story{align-items:stretch;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5vw}
+.story>div{align-self:center;padding-block:1.5vw}
+.story>.photo-tile{min-height:clamp(315px,29vw,515px)}
+.story+.story>.photo-tile{order:2}
+.story+.story{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+/* A preview of the other room category at the end of each room page. */
+.follow{
+  --frame:clamp(8px,.72vw,15px);
+  display:grid;
+  grid-template-columns:clamp(165px,18vw,290px) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(18px,2.4vw,46px);
+  margin-inline:var(--inset);
+  padding:var(--frame) clamp(20px,3vw,54px) var(--frame) var(--frame);
+  border-radius:calc(var(--radius) * .79);
+  background:var(--cream-gradient) var(--pale);
+}
+.follow img{
+  width:100%;
+  height:100%;
+  min-height:clamp(130px,11vw,188px);
+  aspect-ratio:1.6;
+  object-fit:cover;
+  border-radius:calc(var(--radius) * .79 - var(--frame));
+}
+.follow>div{padding-block:14px}
+.follow h2{font-size:clamp(1.75rem,2.85vw,3.35rem)}
+.follow .meta{flex-wrap:wrap;gap:.45em 1.15em;margin:.75em 0 0;color:var(--copy,var(--body-copy));font-size:var(--sm)}
+.follow .meta>span:first-child{font-weight:700}
+.follow .meta i{color:var(--honey,var(--gold))}
+@media(max-width:940px){
+  .follow .meta>span:first-child{flex-basis:100%}
+}
+@media(max-width:820px){
+  .follow{margin-inline:10px;grid-template-columns:32% minmax(0,1fr);row-gap:14px}
+  .follow img{grid-row:span 2}
+  .follow>div{padding-bottom:0;align-self:end}
+  .follow .btn{align-self:start;margin-bottom:14px}
+}
+@media(max-width:540px){
+  .follow{grid-template-columns:1fr;padding:var(--frame)}
+  .follow img{grid-row:auto;height:auto;aspect-ratio:2}
+  .follow>div{padding:4px 10px 0}
+  .follow .btn{margin:2px 10px 12px}
+}
+
+.stay-rooms{margin-inline:var(--inset)}
+.stay-rooms h2{margin-bottom:.65em}
+.stay-rooms .room-info h3{text-wrap:pretty}
+@media(min-width:691px){
+  .stay-rooms .room-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stay-rooms .cover{aspect-ratio:1.9}
+}
+@media(max-width:820px){
+  .stay-rooms{margin-inline:10px}
+}
+@media(max-width:345px){
+  .stay-rooms h2{font-size:max(1.75rem,9.25vw)}
+}
+.reserve{margin-top:var(--rhythm)}
+.reserve .booking{margin-inline:var(--panel-edge);padding-inline:calc(var(--inset-search) - 1px)}
+.reserve h2{margin:0 var(--inset) .65em}
+.contact-lead+.stay-rooms{margin-top:var(--rhythm)}
+.contact-lead{padding:0 0 0 var(--inset);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.contact-lead .lead-copy{padding:0}
+.contact-lead address a{padding-block:.85em}
+.contact-lead .photo-tile img{object-position:center}
+/* The text sets the photo height. Both columns use the same frame as the rooms below. */
+@media(min-width:821px){
+  .lead:is(.contact-lead,.bath-lead,.room-lead){padding:0;margin-inline:var(--inset)}
+  /* Room text determines the gallery height, with no free space added between text rows. */
+  .room-lead{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .room-lead .lead-copy :is(.facts,p,.actions){margin-top:clamp(23px,2.1vw,40px)}
+  .room-lead .lead-copy p{max-width:32em;text-wrap:balance}
+  .page-studio .spread .photo-tile:first-child img{object-position:center 70%}
+  .room-lead>.spread{min-height:0;grid-template-rows:minmax(0,1fr) clamp(55px,4.5vw,86px)}
+  :is(.contact-lead,.bath-lead,.room-lead) .lead-copy{align-self:start;min-width:0;padding:0}
+  :is(.contact-lead,.bath-lead,.room-lead) h1{line-height:.96}
+  /* Keep the same top and bottom edges with a full-width cover above the thumbnails. */
+  .bath-lead .lead-copy{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+  .bath-lead .lead-copy p{max-width:28em}
+  .bath-lead>.spread{min-height:clamp(260px,22vw,420px);grid-template-rows:minmax(0,3fr) minmax(0,1fr)}
+  .lead.contact-lead>.photo-tile{min-height:0;height:auto;align-self:stretch}
+}
+@media(max-width:820px){
+  .lead:is(.contact-lead,.bath-lead){margin-inline:10px;padding:0}
+  .lead:is(.contact-lead,.bath-lead) .lead-copy{padding:0}
+  .lead.contact-lead>.photo-tile{height:auto}
+}
+/* Use the first desktop menu item as the shared left edge. */
+@media(min-width:941px){
+  .wrap{--inset:var(--side)}
+  :is(main,footer) h2{margin-inline-start:-.04em}
+  .page-location .story{column-gap:min(4vw,86px)}
+}
+@media(max-width:820px){
+  .page-location .wrap{--inset:10px}
+}
+@media(max-width:940px){
+  .page-location .footer{padding-inline:var(--inset)}
+  .page-location :is(main,footer) h2{margin-inline-start:-.04em}
+}
+.location-lead{padding-inline:var(--inset)}
+@media(min-width:821px){
+  /* The map, travel time icons and dividers share the same column edges. */
+  .page-location :is(.location-lead,.split-block){
+    grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+    column-gap:clamp(28px,4vw,86px);
+  }
+  /* Center the introduction against the rows without the final bottom padding. */
+  :is(.page-location,.page-banya) .split-block>div:first-child{
+    align-self:center;
+    margin-block-end:var(--row-pad);
+  }
+  .location-lead .lead-copy{padding-block:0}
+  .location-lead h1{margin-top:-.13em}
+  .location-lead p{max-width:38em;margin-top:1.1em}
+  .location-lead .actions{margin-top:clamp(22px,1.8vw,28px)}
+}
+.hotel-map{
+  display:block;
+  min-width:0;
+  width:100%;
+  height:100%;
+  align-self:start;
+  /* Let the hotel pin open its information on click instead of covering the streets. */
+  max-height:392px;
+  border:0;
+  border-radius:var(--radius);
+  background:var(--pale);
+}
+/* Size the entire map button so its expand icon stays with the drawing. */
+.contacts>.photo-tile[data-photos="map"]{
+  place-self:center;
+  width:min(80%,38rem);
+  min-height:0;
+  height:auto;
+  aspect-ratio:7/6;
+  background:transparent;
+  box-shadow:none;
+  border-radius:0;
+}
+/* The map fits the screen first. On small screens the magnified view pans natively. */
+.map-viewer .map-frame{position:relative;width:min(94vw,100vw - 24px,105vh);width:min(94vw,100vw - 24px,105dvh)}
+.map-viewer .map-canvas{background:#fff;overflow:auto;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+.map-viewer .map-canvas img{width:100%;max-width:none;max-height:none}
+.map-viewer .map-zoom{display:none;right:var(--photo-inset);bottom:var(--photo-inset)}
+@media(max-width:820px),(max-height:620px){
+  .map-viewer .close{left:var(--photo-inset);right:auto}
+  .map-viewer .map-zoom{display:grid;place-items:center}
+  .map-viewer .map-canvas.zoomed img{width:200%}
+}
+.photo-tile[data-photos="map"] img{object-fit:contain}
+.photo-tile[data-photos="map"] .photo-expand{filter:none;color:var(--gold)}
+.photo-tile[data-photos="map"]:hover img{transform:none}
+@media(max-width:1100px){
+  .inner h1{font-size:4.9vw}
+  .room-lead h1{font-size:4.5vw}
+  .page-studio h1{font-size:5.7vw}
+  :where(.inner) main .actions{gap:12px}
+  .split-block{gap:4vw;grid-template-columns:1fr 1.45fr}
+}
+@media(max-width:820px){
+  .inner{--rhythm:58px}
+  .contacts>.photo-tile[data-photos="map"]{width:min(92%,27rem)}
+  .hotel-map{height:clamp(320px,80vw,380px);width:calc(100% - 20px);margin-inline:10px}
+  .lead,.split-block,.story,.story+.story{grid-template-columns:1fr;gap:25px;padding:0}
+  .inner h1,.page-studio h1{font-size:clamp(2.5rem,7.3vw,3.65rem)}
+  .lead-copy,.contact-lead .lead-copy{padding:0 10px}
+  .lead-copy p{max-width:42em;margin-top:1em}
+  .lead-copy .actions{margin-top:22px}
+  .lead>.photo-tile,.story>.photo-tile{min-height:0;aspect-ratio:1.85}
+  .spread{min-height:0;grid-template-rows:auto auto}
+  .spread .photo-tile:first-child{aspect-ratio:1.75}
+  .spread .photo-tile:not(:first-child){aspect-ratio:1.65}
+  .lead+.booking{margin-top:18px}
+  .split-block,.story{margin-inline:10px}
+  .story+.story>.photo-tile{order:0}
+  .story>div{padding-block:0}
+  .split-block>div:first-child p{max-width:none;margin-top:1em}
+}
+@media(max-width:690px){
+  .inner{--rhythm:48px}
+
+  .crumbs{gap:.52em;font-size:.78rem;margin:14px 10px 22px}
+  .inner h1{font-size:clamp(2.18rem,10vw,3.4rem)}
+  :where(.inner) main h2{font-size:clamp(2rem,8vw,2.7rem)}
+  .page-family h1{font-size:min(10.3vw,3.5rem)}
+  .inner .lead-copy p,.story p,.split-block>div:first-child p{font-size:.98rem;line-height:1.52}
+  .inner .lead-copy .small-note{font-size:.84rem}
+  .page-contacts .lead .more i{display:none}
+  :where(.inner) main .actions{gap:12px 18px}
+  .lead>.photo-tile,.story>.photo-tile{aspect-ratio:1.5}
+  .lead-copy .actions{margin-top:19px}
+  .spread .photo-tile:first-child{aspect-ratio:1.45}
+  .spread .photo-tile:not(:first-child){aspect-ratio:1.2}
+  .facts{margin-top:1.1em}
+  .lines article{gap:12px}
+  .lines .bubble{width:36px;font-size:.93rem}
+  .lines p{font-size:.93rem}
+  .reserve h2{margin-inline:10px}
+  .contact-lead .lead-copy{padding:0 8px}
+  .contact-lead address{margin-block:1em}
+  .contact-lead .lead-copy .actions{gap:10px 15px}
+}
+@media(max-width:380px){
+  :where(.inner) main .actions{gap:12px}
+  .lines article{gap:10px}
+  .lines .bubble{width:32px}
+  .inner .crumbs{font-size:.73rem}
+}
+@media (scripting:none){
+ .inner [data-book],.burger{display:none!important}
+ .inner .photo-tile{pointer-events:none}
+ .photo-expand{display:none}
+}
+.map-prompt{display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;background:var(--cream-gradient);color:var(--ink)}
+.map-prompt .bubble{background:#fff}
+.location-lead .map-prompt p{max-width:35ch;margin:0;font-size:1rem}

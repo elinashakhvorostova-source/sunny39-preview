@@ -1,0 +1,146 @@
+@font-face {
+  font-family:"Solnechny Display";
+  src:url("assets/solnechny-display.woff") format("woff");
+  font-display:swap;
+}
+
+/* Only headings and the titles drawn over photos use the wordmark alphabet. */
+h1,h2,h3,button.scene>span,.follow>p {
+  font-family:"Solnechny Display",Manrope,sans-serif;
+  text-transform:uppercase;
+  font-weight:400;
+  font-synthesis:none;
+  letter-spacing:0;
+}
+
+:root {
+  --site-max:1920px;
+  --gutter:clamp(16px,1.55vw,32px);
+  --side:clamp(12px,12vw - 106px,4.2vw);
+  --btn-radius: 12px;
+  --icon-radius: 9px;
+  --ink: #222220;
+  --body-copy: #494945;
+  --cocoa: #412319;
+  --cocoa-hover: #653725;
+  --sun: #f9b227;
+  --sun-hover: #ffbf42;
+  --sun-soft: #ffe595;
+  --sun-panel: #ffce59;
+  --sun-gradient: linear-gradient(150deg,#ffca42 0%,#f9b227 50%,#e99705 100%);
+  --cream-gradient: linear-gradient(150deg,#fff9e6 0%,#fff5d5 50%,#ffedb9 100%);
+  --on-sun: #24231f;
+  --action-ink: #fff;
+  --action-shadow: 0 1px 2px #79410399, 0 0 1px #793b0066;
+  --gold: #e49c00;
+  --link: #282824;
+  --muted: #61615d;
+  --paper: #ffffff;
+  --pale: #fff5d5;
+  --line: #e8e8e3;
+}
+@media(max-width:1000px){
+  :root{--gutter:13px}
+}
+
+/* Retain the approved chocolate wordmark, navigation and hero button. */
+:root[data-theme="light"] :is(.header,.hero) {
+  --ink:#321f18;
+  --on-sun:#321d12;
+  --line:#e9e3da;
+}
+
+/* A subtle edge distinguishes white cards from the white page. */
+:root[data-theme="light"] :is(.feature:not(.highlight),.room-card,.follow) {
+  box-shadow:inset 0 0 0 1px var(--line);
+}
+
+/* Yellow actions use white labels independently of the card palette. */
+:is(.header-book,.search,.btn.accent,.btn.light,.btn.glass,.photo-count,.pill) {
+  color:var(--action-ink);
+  text-shadow:var(--action-shadow);
+}
+:is(.header-book,.search,.btn.accent,.btn.light,.btn.glass,.photo-count,.pill) svg {
+  filter:drop-shadow(0 1px 1px #86430059);
+}
+
+/* Stacked, transparent wordmark shared by the main site and booking. */
+.brand img {display:block;width:100%;height:auto}
+
+/* Keep the header height. Size each action around its label and icon as a pair. */
+:root {
+  --control:clamp(38px,3vw,46px);
+  --action-font:clamp(.75rem,.9vw,.84rem);
+  --action-pad:clamp(15px,1.22vw,22px);
+  --action-radius:var(--btn-radius);
+  --action-icon-scale:1.35;
+}
+@media(max-width:940px) {
+  :root {--action-pad:14px}
+}
+@media(max-width:659px) {
+  :root {
+    --control:36px;
+    --action-font:clamp(.69rem,2.78vw,.8rem);
+    --action-pad:12px;
+    --action-radius:var(--icon-radius);
+  }
+  .header-book {--action-pad:clamp(6px,10vw - 29px,12px)}
+}
+@media(max-width:399px) {
+  :root {--action-font:clamp(.65rem,3.2vw,.69rem)}
+  .header .header-book {letter-spacing:-.02em}
+}
+:is(.btn,.header-book,.search,.pill,.photo-count,.reception-call) {
+  position:relative;
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  gap:.6em;
+  width:max-content;
+  max-width:100%;
+  min-height:var(--control);
+  padding:0 var(--action-pad);
+  border-radius:var(--action-radius);
+  font-size:var(--action-font);
+  font-weight:700;
+  letter-spacing:0;
+  line-height:1.2;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+/* Manrope 700 stems are 0.1203em wide. Match that weight in a 24-unit viewBox,
+   including the smaller icons in text links and the controls beside the logo. */
+.text-btn {--action-icon-scale:1.06}
+.phone,.burger {--action-icon-scale:1.22}
+:is(.btn,.header-book,.search,.pill,.photo-count,.text-btn,.phone,.burger) svg {
+  stroke-width:calc(24 * .1203 / var(--action-icon-scale));
+}
+:is(.btn,.header-book,.search,.pill,.photo-count) > :is(i,svg),
+:is(.text-btn,.phone,.burger) .icon {
+  width:calc(var(--action-icon-scale) * 1em);
+  height:calc(var(--action-icon-scale) * 1em);
+}
+:is(.btn,.header-book,.search,.pill,.photo-count) > :is(i,svg) {
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+}
+:is(.btn,.header-book,.search,.photo-count) > i > svg {
+  display:block;
+  width:100%;
+  height:100%;
+}
+@media(max-width:940px) {
+  .header-book > i {display:none}
+}
+:is(.btn,.pill,.reception-call)::before {
+  content:"";
+  position:absolute;
+  inset:50% 0 auto;
+  transform:translateY(-50%);
+  height:max(100%,44px);
+}
