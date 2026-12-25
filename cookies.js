@@ -1,6 +1,25 @@
 // Only the optional map depends on this choice. Booking is requested on its own page.
 (() => {
   const panel = document.getElementById('cookie-notice');
+  // Keep the text in sync across the existing GitHub Pages documents.
+  const english = document.documentElement.lang === 'en';
+  const notice = panel.querySelector('.cookie-copy span');
+  const policy = panel.querySelector('.cookie-copy a');
+  const agree = panel.querySelector('[data-cookies="all"]');
+  if (notice && policy && agree) {
+    notice.textContent = english
+      ? 'This website uses cookies to make your visit as convenient as possible. By staying on the site, you'
+      : 'Сайт использует cookie-файлы, чтобы сделать ваше пребывание на нём максимально удобным. Оставаясь на сайте, вы даёте своё';
+    policy.textContent = english ? 'agree to the use of cookies' : 'согласие на использование cookie-файлов';
+    policy.parentElement.replaceChildren(notice, ' ', policy, '.');
+    agree.textContent = english ? 'I agree' : 'Соглашаюсь';
+  }
+  const choices = document.querySelector('.page-cookies .document-grid p[data-en^="Essential only"]');
+  if (choices) {
+    choices.textContent = choices.textContent
+      .replace('«Принять все» разрешает загрузку карты', 'Если нажать «Соглашаюсь», карта будет загружаться автоматически')
+      .replace('Accept all allows automatic loading', 'Selecting “I agree” allows automatic loading');
+  }
   const controls = document.querySelectorAll('[data-cookie-settings]');
   const frame = document.querySelector('[data-map-src]');
   const placeholder = document.querySelector('[data-map-prompt]');
