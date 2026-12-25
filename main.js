@@ -1,6 +1,16 @@
 'use strict';
 const one = selector => document.querySelector(selector);
 const many = selector => [...document.querySelectorAll(selector)];
+
+// Use the same reception contact in the footer and header, before translation.
+const receptionPhone = one('header a.phone[href^="tel:"]');
+const footerPhone = one('footer a.footer-icon[href^="tel:"]');
+if (receptionPhone && footerPhone) {
+  for (const attr of ['href', 'title', 'aria-label', 'data-label']) {
+    if (receptionPhone.hasAttribute(attr)) footerPhone.setAttribute(attr, receptionPhone.getAttribute(attr));
+  }
+}
+
 const modal = one('#modal');
 const content = one('#modal-content');
 const B = window.SunnyBooking;
