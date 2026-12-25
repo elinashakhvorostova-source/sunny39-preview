@@ -274,6 +274,8 @@ h1{font-size:clamp(4.5rem,6.45vw,8rem);line-height:1.01;margin-left:-.04em}
 .text-btn{display:inline-flex;gap:.45em;text-transform:uppercase;font-size:var(--action-font);line-height:1.4;color:var(--link);font-weight:700;white-space:nowrap}
 .text-btn,.room-info a:not(.btn),h2>a,.crumbs a,.contact-copy address a,.copyright a{transition:color .16s ease}
 .text-btn:is(:hover,:focus-visible){color:var(--gold)}
+.room-info .text-btn,#banya .intro-text .text-btn{color:var(--honey,var(--gold))}
+.room-info .actions .text-btn:is(:hover,:focus-visible),#banya .intro-text .text-btn:is(:hover,:focus-visible){color:var(--honey,#a16a00)}
 .queries .text-btn i,.meta i{color:var(--gold)}
 /* One row matches the white header. Let wrapped rows and large type grow. */
 .booking-fields{display:contents}
@@ -622,6 +624,7 @@ dialog.viewer{
  .feature .bubble,.business .bubble,.offers .bubble{font-size:1rem}
  .room-list{grid-template-columns:1fr}.room-info{padding:1em .7em .5em}
  .business{display:flex;align-items:flex-start;grid-column:1;gap:0}.business p{margin:14px 0 24px}
+ .business .bubble{margin-bottom:var(--tile-gap)}
  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:360px repeat(2,40vw)}
  .scene.large{grid-column:span 2;padding:22px 18px}.scene.large .actions{gap:9px}.scene-info p{font-size:.95rem}.scene-info h3{font-size:1.82rem}
  .tour{grid-template-columns:1fr}.tour img{grid-row:1;height:200px}.tour .bubble{display:none}
@@ -666,8 +669,8 @@ dialog.viewer{
   .contact-copy address a[href="tel:+74012708989"] .bubble::before{
     content:"24/7";content:"24/7" / "";
     font:800 .8125rem/1 Manrope,Arial,sans-serif;letter-spacing:-.04em;
-    color:var(--cocoa-hover);
   }
+  .contact-lead address a[href="tel:+74012708989"] .bubble::before{color:var(--cocoa-hover)}
   .contact-copy address small[data-en^="Reception"]{
     font-size:0;
   }
